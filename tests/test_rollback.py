@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
+from test_branch import _cli_json
 
 from torc.canonical import canonical_json, seal_record
-from torc.cli import main
 from torc.errors import IntegrityError, LeaseConflictError, RollbackError
 from torc.operator import (
     checkpoint_operator_lineage,
@@ -121,11 +121,6 @@ def _rollback(
         rationale="The latest canonical direction was invalid.",
         evidence_refs=["review-finding-rollback"],
     )
-
-
-def _cli_json(capsys, *args: str) -> dict[str, Any]:
-    assert main(list(args)) == 0
-    return json.loads(capsys.readouterr().out)
 
 
 def test_rollback_appends_exact_state_and_preserves_authority(tmp_path: Path) -> None:
